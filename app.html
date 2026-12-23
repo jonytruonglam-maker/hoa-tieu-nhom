@@ -5,7 +5,7 @@
 <script>
 /* Hoa Tiêu bản nhóm: nối app với máy chủ của nhóm, kèm mã mời của từng người */
 (function(){
-  var API = 'DIEN_LINK_MAY_CHU', KEY = 'htb_ma';
+  var API = 'https://script.google.com/macros/s/AKfycbwd9Ib4ds1YGDr7A6qDey0KiTwTqJ7nQh4EwKLldXWiZfkFR6Z22Y9n-i74OsY5EPkq/exec', KEY = 'htb_ma';
   function chuan(m){ return String(m == null ? '' : m).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24); }
   function lay(){ try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function luu(m){ try { if (m) localStorage.setItem(KEY, m); else localStorage.removeItem(KEY); } catch (e) {} }
