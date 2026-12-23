@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Thử tạm</title><body>Trang thử tạm, sẽ xoá.
+<script>
+// Trang thử tạm: chạy app.html với vị trí GPS giả (vì máy thử không có GPS). Không chứa mã mời.
+fetch('app.html?x=' + Date.now()).then(function(r){ return r.text(); }).then(function(t){
+  var gia = '<script>(function(){var P={coords:{latitude:10.0341,longitude:105.7790,accuracy:6,speed:0,heading:null,altitude:null,altitudeAccuracy:null}};' +
+    'function p(){return {coords:P.coords,timestamp:Date.now()};}' +
+    'var g={getCurrentPosition:function(ok){setTimeout(function(){ok(p());},200);},watchPosition:function(ok){setTimeout(function(){ok(p());},300);return setInterval(function(){ok(p());},1000);},clearWatch:function(i){clearInterval(i);}};' +
+    'Object.defineProperty(navigator,"geolocation",{configurable:true,get:function(){return g;}});})();<\/script>';
+  t = t.replace(/<meta charset="utf-8">/i, function(m){ return m + gia; });
+  document.open(); document.write(t); document.close();
+});
+</script>
